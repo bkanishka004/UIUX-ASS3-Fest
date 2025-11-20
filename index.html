@@ -8,7 +8,8 @@
 </head>
 <body>
     <nav>
-        <ul>
+        <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links">
             <li><a href="#" onclick="showPage('home')">Home</a></li>
             <li><a href="#" onclick="showPage('events')">Events</a></li>
             <li><a href="#" onclick="showPage('register')">Register</a></li>
@@ -19,9 +20,21 @@
 
     <div id="home" class="page active">
         <div class="hero">
-            <h1>TECHFEST 2025</h1>
-            <div class="date">MARCH 15—17, 2025</div>
-            <p class="description">Join us for the most prestigious technical festival of the year. TechFest 2025 brings together brilliant minds from across colleges for three days of innovation, competition, and celebration. Experience cutting-edge technology, participate in thrilling competitions, network with industry leaders, and showcase your talents on a grand stage.</p>
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="photos/vedio.mp4" type="video/mp4">
+            </video>
+
+            <div class="hero-overlay">
+                <h1>TECHFEST 2025</h1>
+                <div class="date">MARCH 15—17, 2025</div>
+                <p class="description">
+                    Join us for the most prestigious technical festival of the year. 
+                    TechFest 2025 brings together brilliant minds from across colleges for 
+                    three days of innovation, competition, and celebration. Experience 
+                    cutting-edge technology, participate in thrilling competitions, 
+                    network with industry leaders, and showcase your talents on a grand stage.
+                </p>
+            </div>
         </div>
 
         <section class="carousel" aria-label="Past events and winners">
@@ -30,31 +43,30 @@
                     <h2>Past Performers & Highlights</h2>
                     <div class="carousel-viewport">
                         <div class="carousel-track">
-                           <div class="slide">
-    <img src="./photos/gr.jpg" alt="Guru Randhawa">
-    <strong>Guru Randhawa</strong>
-</div>
+                            <div class="slide">
+                                <img src="./photos/gr.jpg" alt="Guru Randhawa">
+                                <strong>Guru Randhawa</strong>
+                            </div>
 
-<div class="slide">
-    <img src="./photos/at.jpg" alt="Amit Trivedi">
-    <strong>Amit Trivedi</strong>
-</div>
+                            <div class="slide">
+                                <img src="./photos/at.jpg" alt="Amit Trivedi">
+                                <strong>Amit Trivedi</strong>
+                            </div>
 
-<div class="slide">
-    <img src="./photos/sc.jpg" alt="Sunidhi Chauhan">
-    <strong>Sunidhi Chauhan</strong>
-</div>
+                            <div class="slide">
+                                <img src="./photos/sc.jpg" alt="Sunidhi Chauhan">
+                                <strong>Sunidhi Chauhan</strong>
+                            </div>
 
-<div class="slide">
-    <img src="./photos/as.jpg" alt="Arijit Singh">
-    <strong>Arijit Singh</strong>
-</div>
+                            <div class="slide">
+                                <img src="./photos/as.jpg" alt="Arijit Singh">
+                                <strong>Arijit Singh</strong>
+                            </div>
 
-<div class="slide">
-    <img src="./photos/aj.jpg" alt="Anuv Jain">
-    <strong>Anuv Jain</strong>
-</div>
-
+                            <div class="slide">
+                                <img src="./photos/aj.jpg" alt="Anuv Jain">
+                                <strong>Anuv Jain</strong>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -77,30 +89,37 @@
         <div class="container">
             <div class="content-box">
                 <h2>Competition Schedule</h2>
-                <table>
-                    <thead>
-                        <tr><th>Event</th><th>Date</th><th>Time</th><th>Venue</th><th>Prize Pool</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td><strong>Code Sprint</strong></td><td>March 15</td><td>10:00 AM - 2:00 PM</td><td>Computer Lab A</td><td class="accent">₹50,000</td></tr>
-                        <tr><td><strong>Robo Wars</strong></td><td>March 15</td><td>3:00 PM - 6:00 PM</td><td>Main Arena</td><td class="accent">₹75,000</td></tr>
-                        <tr><td><strong>Web Design Challenge</strong></td><td>March 16</td><td>9:00 AM - 1:00 PM</td><td>Design Studio</td><td class="accent">₹40,000</td></tr>
-                        <tr><td><strong>Tech Quiz</strong></td><td>March 16</td><td>2:00 PM - 4:00 PM</td><td>Auditorium</td><td class="accent">₹25,000</td></tr>
-                        <tr><td><strong>AI Hackathon</strong></td><td>March 17</td><td>10:00 AM - 6:00 PM</td><td>Innovation Lab</td><td class="accent">₹1,00,000</td></tr>
-                        <tr><td><strong>Project Showcase</strong></td><td>March 17</td><td>11:00 AM - 5:00 PM</td><td>Exhibition Hall</td><td class="accent">₹60,000</td></tr>
-                    </tbody>
-                </table>
+                <audio id="welcomeAudio">
+                    <source src="photos/audio.mp3" type="audio/mpeg">
+                </audio>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Event</th><th>Date</th><th>Time</th><th>Venue</th><th>Prize Pool</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Code Sprint</strong></td><td>March 15</td><td>10:00 AM - 2:00 PM</td><td>Computer Lab A</td><td class="accent">₹50,000</td></tr>
+                            <tr><td><strong>Robo Wars</strong></td><td>March 15</td><td>3:00 PM - 6:00 PM</td><td>Main Arena</td><td class="accent">₹75,000</td></tr>
+                            <tr><td><strong>Web Design Challenge</strong></td><td>March 16</td><td>9:00 AM - 1:00 PM</td><td>Design Studio</td><td class="accent">₹40,000</td></tr>
+                            <tr><td><strong>Tech Quiz</strong></td><td>March 16</td><td>2:00 PM - 4:00 PM</td><td>Auditorium</td><td class="accent">₹25,000</td></tr>
+                            <tr><td><strong>AI Hackathon</strong></td><td>March 17</td><td>10:00 AM - 6:00 PM</td><td>Innovation Lab</td><td class="accent">₹1,00,000</td></tr>
+                            <tr><td><strong>Project Showcase</strong></td><td>March 17</td><td>11:00 AM - 5:00 PM</td><td>Exhibition Hall</td><td class="accent">₹60,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
                 <h2 style="margin-top:1.5rem">Previous Winners (2024)</h2>
-                <table>
-                    <thead><tr><th>Event</th><th>Winner</th><th>College</th><th>Score/Time</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>Code Sprint</strong></td><td>Team AlphaCoders</td><td>MIT College</td><td class="accent">450 points</td></tr>
-                        <tr><td><strong>Robo Wars</strong></td><td>Team Mechanix</td><td>VIT University</td><td class="accent">KO in 2:45</td></tr>
-                        <tr><td><strong>Web Design Challenge</strong></td><td>Team PixelPerfect</td><td>NIT Trichy</td><td class="accent">98/100</td></tr>
-                        <tr><td><strong>AI Hackathon</strong></td><td>Team NeuralNinjas</td><td>IIT Delhi</td><td class="accent">495 points</td></tr>
-                    </tbody>
-                </table>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Event</th><th>Winner</th><th>College</th><th>Score/Time</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Code Sprint</strong></td><td>Team AlphaCoders</td><td>MIT College</td><td class="accent">450 points</td></tr>
+                            <tr><td><strong>Robo Wars</strong></td><td>Team Mechanix</td><td>VIT University</td><td class="accent">KO in 2:45</td></tr>
+                            <tr><td><strong>Web Design Challenge</strong></td><td>Team PixelPerfect</td><td>NIT Trichy</td><td class="accent">98/100</td></tr>
+                            <tr><td><strong>AI Hackathon</strong></td><td>Team NeuralNinjas</td><td>IIT Delhi</td><td class="accent">495 points</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

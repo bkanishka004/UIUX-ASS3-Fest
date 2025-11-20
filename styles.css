@@ -1,12 +1,34 @@
 :root {
-    --black: #000000;
-    --p1: #380356;
-    --p2: #6b0078;
-    --p3: #93009c;
-    --p4: #b000b2;
-    --text: #e8e8e8;
-    --muted: #b0b0b0;
+    /* Neon Cyberpunk Palette */
+    --black: #030007;
+    /* Deep black background */
+    --p1: #7c3aed;
+    /* electric purple */
+    --p2: #ff2d95;
+    /* hot pink */
+    --p3: #00f0ff;
+    /* cyan glow */
+    --p4: #5b21b6;
+    /* darker purple accent */
+
+    /* Text */
+    --text: #f3e8ff;
+    /* slightly purple-tinted off-white */
+    --muted: #bcb3ff;
+    /* muted purple-gray */
+
+    /* Theme Colors (for the lower part of your CSS) */
+    --t-p1: #7c3aed;
+    --t-p2: #ff2d95;
+    --t-p3: #00f0ff;
+    --t-p4: #ffffff;
+
+    --t-bg: #030007;
+    /* deep cyberpunk background */
+    --t-card-bg: #0b0712;
+    /* dark card background */
 }
+
 
 * {
     margin: 0;
@@ -31,7 +53,7 @@ nav {
     position: sticky;
     top: 0;
     z-index: 1000;
-    border-bottom: 1px solid rgba(56, 3, 86, 0.12);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.12);
     backdrop-filter: blur(15px);
 }
 
@@ -115,10 +137,18 @@ h2 {
     text-transform: uppercase;
 }
 
+/* Table wrapper for horizontal scroll on mobile */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 2rem 0;
+    -webkit-overflow-scrolling: touch;
+}
+
 table {
     width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
-    margin: 2rem 0;
     background: rgba(20, 20, 20, 0.9);
     border: 1px solid rgba(30, 30, 30, 0.8);
 }
@@ -128,6 +158,7 @@ td {
     padding: 1.2rem;
     text-align: left;
     border-bottom: 1px solid rgba(30, 30, 30, 0.9);
+    white-space: nowrap;
 }
 
 th {
@@ -141,6 +172,33 @@ th {
 
 tr:hover {
     background: rgba(30, 30, 30, 0.6);
+}
+
+/* Mobile table responsiveness */
+@media (max-width: 768px) {
+
+    th,
+    td {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    th {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 420px) {
+
+    th,
+    td {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    th {
+        font-size: 0.8rem;
+    }
 }
 
 .form-group {
@@ -193,7 +251,7 @@ button {
 button:hover {
     background: var(--p4);
     transform: translateY(-2px);
-    box-shadow: 0 5px 20px rgba(107, 0, 120, 0.25);
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.25);
 }
 
 .gallery {
@@ -445,7 +503,7 @@ button:hover {
     background: linear-gradient(135deg, rgba(20, 20, 20, 0.9), rgba(12, 12, 12, 0.95));
     padding: 1.5rem;
     border-radius: 6px;
-    border: 1px solid rgba(70, 20, 80, 0.12);
+    border: 1px solid rgba(124, 58, 237, 0.12);
     color: var(--text);
     margin-right: 16px;
 }
@@ -491,13 +549,28 @@ button:hover {
 .slide img {
     width: 100%;
     height: 180px;
-    /* adjust height if needed */
     object-fit: cover;
     border-radius: 6px;
     margin-bottom: 0.8rem;
 }
 
+@media (max-width: 1024px) {
+    .slide img {
+        height: 160px;
+    }
+}
 
+@media (max-width: 640px) {
+    .slide img {
+        height: 140px;
+    }
+}
+
+@media (max-width: 420px) {
+    .slide img {
+        height: 120px;
+    }
+}
 
 @media (max-width: 640px) {
     .slide {
@@ -509,33 +582,39 @@ button:hover {
     }
 }
 
-/* Appended styles from inline theme to ensure full page styling (kept at end so it overrides where needed) */
+/* Appended styles from inline theme adjusted to match the Cyberpunk palette */
 :root {
-    --t-p1: #6366f1;
-    --t-p2: #8b5cf6;
-    --t-p3: #ec4899;
+    --t-p1: #7c3aed;
+    --t-p2: #ff2d95;
+    --t-p3: #00f0ff;
     --t-p4: #ffffff;
-    --t-bg: #0a0a0f;
-    --t-card-bg: #1a1a2e;
+    --t-bg: #030007;
+    --t-card-bg: #0b0712;
 }
 
 /* Hero layout and decorative pulse (theme copy) */
+/* Consolidated Hero rules (responsive + video overlay) */
 .hero {
-    text-align: center;
-    padding: 5rem 2rem;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(139, 92, 246, 0.04));
     position: relative;
+    width: 100%;
+    min-height: min(80vh, 720px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1.25rem;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.06), rgba(255, 45, 149, 0.03));
     overflow: hidden;
 }
 
 .hero::before {
     content: '';
     position: absolute;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.26), transparent);
-    top: -250px;
-    right: -250px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.18), transparent);
+    top: -220px;
+    right: -220px;
     animation: pulse 4s ease-in-out infinite;
 }
 
@@ -555,26 +634,27 @@ button:hover {
 
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 4rem;
     font-weight: 700;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
     background: linear-gradient(90deg, var(--t-p1), var(--t-p2), var(--t-p3));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    font-size: clamp(2rem, 6vw + 1rem, 5.5rem);
+    line-height: 1.02;
 }
 
 .hero .date {
-    font-size: 1.25rem;
+    font-size: clamp(0.9rem, 1.2vw + 0.9rem, 1.5rem);
     color: var(--t-p2);
-    letter-spacing: 3px;
-    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.9rem;
 }
 
 .description {
     max-width: 900px;
     margin: 0 auto;
-    color: #cfcfe0;
+    color: #e9dff7;
 }
 
 .content-box {
@@ -610,10 +690,10 @@ button:hover {
 
 .slide {
     min-width: 300px;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(139, 92, 246, 0.08));
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(255, 45, 149, 0.08));
     padding: 1.6rem;
     border-radius: 12px;
-    border: 1px solid rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.08);
 }
 
 .slide strong {
@@ -641,16 +721,16 @@ button:hover {
 }
 
 .feature-card {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(139, 92, 246, 0.04));
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.06), rgba(255, 45, 149, 0.04));
     padding: 1.25rem;
     border-radius: 12px;
-    border: 1px solid rgba(99, 102, 241, 0.06);
+    border: 1px solid rgba(124, 58, 237, 0.06);
     transition: all .25s ease;
 }
 
 .feature-card:hover {
     transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.12);
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.12);
 }
 
 .gallery {
@@ -670,7 +750,7 @@ button:hover {
 }
 
 .contact-info {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.04), rgba(139, 92, 246, 0.03));
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.04), rgba(255, 45, 149, 0.03));
     padding: 1rem;
     border-radius: 12px
 }
@@ -684,5 +764,148 @@ button:hover {
 
     .slide {
         min-width: 220px
+    }
+}
+
+/* Hero Section Video Background */
+/* Video + overlay specifics (overrides combined hero layout) */
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.32) saturate(1.05);
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 2;
+    color: white;
+    max-width: 900px;
+    padding: 0 1rem;
+}
+
+.hero .date {
+    font-weight: 700
+}
+
+.hero .description {
+    font-size: 1.05rem;
+    line-height: 1.6
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero {
+        padding: 2.5rem 1rem;
+        min-height: 60vh;
+    }
+
+    .hero-overlay {
+        padding: 0
+    }
+
+    .hero h1 {
+        font-size: clamp(1.8rem, 8vw, 3rem)
+    }
+
+    .hero .date {
+        font-size: 1rem
+    }
+
+    .hero .description {
+        font-size: 0.97rem
+    }
+}
+
+@media (max-width: 420px) {
+    .hero {
+        min-height: 52vh;
+        padding: 1.6rem 0.75rem
+    }
+
+    .hero h1 {
+        font-size: clamp(1.6rem, 9.5vw, 2.4rem)
+    }
+}
+
+/* Responsive navigation (hamburger) */
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 1.6rem;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+nav .nav-links {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: block
+    }
+
+    nav .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(3, 0, 8, 0.95);
+        flex-direction: column;
+        gap: 0;
+        transform: translateY(-10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.28s ease;
+    }
+
+    nav.nav-open .nav-links {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+        padding: 1rem 0 1.25rem;
+    }
+
+    nav .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 0
+    }
+
+    nav .nav-links a {
+        display: block
+    }
+}
+
+/* Carousel responsiveness: fluid cards */
+.carousel-track .slide {
+    flex: 0 0 auto
+}
+
+@media (max-width: 1024px) {
+    .carousel-track .slide {
+        flex: 0 0 45%;
+        min-width: auto
+    }
+}
+
+@media (max-width: 640px) {
+    .carousel-track .slide {
+        flex: 0 0 70%
+    }
+}
+
+@media (max-width: 420px) {
+    .carousel-track .slide {
+        flex: 0 0 92%
     }
 }

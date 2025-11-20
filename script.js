@@ -40,6 +40,24 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navEl = document.querySelector('nav');
+    if (navToggle && navEl) {
+        navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            navEl.classList.toggle('nav-open');
+        });
+
+        // Close nav when a link is clicked
+        const navLinks = navEl.querySelectorAll('.nav-links a');
+        navLinks.forEach(a => a.addEventListener('click', () => {
+            navEl.classList.remove('nav-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }));
+    }
 });
 
 // AUTOPLAY CAROUSEL
@@ -93,3 +111,33 @@ function initCarousel(viewportSelector, options = {}) {
     let slides = Array.from(track.children);
     const gap = options.gap || 16;
 }
+
+
+// Smart autoplay for welcome audio: tries to play after user interaction
+function enableSmartAutoplay() {
+    const audio = document.getElementById("welcomeAudio");
+    if (!audio) return;
+    let hasPlayed = false;
+
+    function tryPlay() {
+        if (!hasPlayed) {
+            audio.play()
+                .then(() => {
+                    hasPlayed = true;
+                    document.removeEventListener("click", tryPlay);
+                    document.removeEventListener("scroll", tryPlay);
+                    document.removeEventListener("keydown", tryPlay);
+                })
+                .catch(err => {
+                    console.log("Autoplay blocked:", err);
+                });
+        }
+    }
+
+    document.addEventListener("click", tryPlay);
+    document.addEventListener("scroll", tryPlay);
+    document.addEventListener("keydown", tryPlay);
+}
+
+// Initialize smart autoplay once DOM is ready
+document.addEventListener('DOMContentLoaded', enableSmartAutoplay);
